@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ứng Dụng Học Tập – Hội Nhập Quốc Tế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      --primary-soft: #f0fdf4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 55%, #22c55e 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.22);
+      margin-bottom: 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero .hero-sub {
+      font-size: clamp(15px, 2vw, 17px);
+      opacity: 0.94;
+      margin-top: 8px;
+      max-width: 680px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1 1 180px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .converter-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: end;
+      margin: 14px 0;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #bbf7d0;
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-swap {
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid #bbf7d0;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-swap:hover { background: var(--primary-light); }
+
+    .note-box {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: var(--warn);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .error-box {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .result-box {
+      margin-top: 16px;
+      background: var(--primary-soft);
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .result-main {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .result-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Quick Filter Pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #86efac;
+    }
+
+    /* Asia Currency Grid */
+    .currency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .currency-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+    }
+    .currency-item strong { font-size: 14px; display: block; }
+    .currency-item span { font-size: 12.5px; color: var(--muted); }
+    .currency-item button {
+      border: 1px solid #bbf7d0;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Gold Chart */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    svg.gold-chart {
+      width: 100%;
+      min-width: 520px;
+      height: 220px;
+      display: block;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-box .lbl { font-size: 12.5px; color: var(--muted); }
+    .stat-box .val { font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+
+    /* Camera / Scan */
+    .preview-box {
+      margin-top: 12px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .preview-box img, .preview-box video {
+      max-width: 100%;
+      max-height: 300px;
+      display: block;
+    }
+
+    /* Exchange Directory */
+    .province-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    .place-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .place-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+    .place-card .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .place-card .loc-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      margin-left: 4px;
+    }
+    .place-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .place-card p { font-size: 13.5px; color: var(--muted); }
+    .place-card .addr { font-size: 12.5px; color: var(--text); font-weight: 600; margin-top: 6px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .converter-row, .province-bar { grid-template-columns: 1fr; }
+      .btn-swap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-badge">Công cụ học tập &amp; khám phá thế giới</div>
+      <h1>
+        Ứng Dụng Học Tập – Hội Nhập Quốc Tế<br />
+        Hiểu tiền tệ châu Á, theo dõi giá vàng<br />
+        Gọn gàng, dễ dùng trên mọi màn hình
+      </h1>
+      <p class="hero-sub">
+        Tự tay tính tỉ giá, xem xu hướng giá vàng, thử nhận diện mệnh giá tiền qua ảnh và tra cứu địa chỉ đổi tiền hợp pháp theo tỉnh thành.
+      </p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="Chức năng chính">
+      <button class="tab-btn active" data-tab="converter">1. Đổi tiền &amp; Châu Á</button>
+      <button class="tab-btn" data-tab="gold">2. Giá vàng theo thời gian</button>
+      <button class="tab-btn" data-tab="scan">3. Chụp ảnh nhận diện tiền</button>
+      <button class="tab-btn" data-tab="places">4. Địa chỉ đổi tiền uy tín</button>
+    </nav>
+
+    <!-- TAB 1: CONVERTER -->
+    <section id="tab-converter" class="panel active">
+      <div class="card">
+        <h2>Chuyển đổi tiền tệ</h2>
+        <p class="card-desc">Chọn đồng tiền nguồn và đích, sau đó nhập tỉ giá theo quy tắc: <strong>1 đơn vị tiền nguồn = bao nhiêu đơn vị tiền đích</strong>.</p>
+
+        <div class="note-box">
+          Lưu ý: Đây là <strong>tỉ giá nhập tay</strong> do người dùng tự nhập để thực hành và học tập, không phải tỉ giá trực tiếp theo thời gian thực.
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="amountInput">Số tiền cần đổi</label>
+            <input type="number" id="amountInput" min="0" step="any" value="10" placeholder="Ví dụ: 10" />
+          </div>
+          <div>
+            <label for="rateInput" id="rateLabel">Tỉ giá (1 USD = ? VND)</label>
+            <input type="number" id="rateInput" min="0" step="any" value="25000" placeholder="Ví dụ: 25000" />
+          </div>
+        </div>
+
+        <div class="converter-row">
+          <div>
+            <label for="fromCurrency">Đồng tiền nguồn</label>
+            <select id="fromCurrency"></select>
+          </div>
+          <button type="button" class="btn-swap" id="swapBtn">⇄ Đổi chiều</button>
+          <div>
+            <label for="toCurrency">Đồng tiền đích</label>
+            <select id="toCurrency"></select>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="convertBtn">Tính kết quả</button>
+          <button type="button" class="btn btn-outline" id="sampleRateBtn">Điền tỉ giá tham khảo</button>
+          <button type="button" class="btn btn-outline" id="clearBtn">Xóa ô nhập</button>
+        </div>
+
+        <div class="error-box" id="errorBox" role="alert"></div>
+
+        <div class="result-box" id="resultBox">
+          <div class="result-main" id="resultMain">10 USD = 250.000 VND</div>
+          <div class="result-meta" id="resultFormula">Công thức: 10 × 25.000 = 250.000 VND | Tỉ giá đang dùng: 1 USD = 25.000 VND</div>
+        </div>
+      </div>
+
+      <!-- Asia Currencies Explorer -->
+      <div class="card">
+        <h2>Danh sách tiền tệ các nước Châu Á</h2>
+        <p class="card-desc">Tìm kiếm, lọc theo khu vực và bấm <strong>Chọn</strong> để đưa thẳng lên máy tính phía trên.</p>
+
+        <div class="pills" id="asiaFilters">
+          <button class="pill active" data-region="all">Tất cả</button>
+          <button class="pill" data-region="Đông Nam Á">Đông Nam Á</button>
+          <button class="pill" data-region="Đông Bắc Á">Đông Bắc Á</button>
+          <button class="pill" data-region="Nam Á">Nam Á</button>
+          <button class="pill" data-region="Trung Á">Trung Á</button>
+          <button class="pill" data-region="Tây Á">Tây Á</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <input type="text" id="asiaSearch" placeholder="Tìm tên nước, tên đồng tiền hoặc mã (VD: JPY, Thái Lan, Hàn Quốc)..." />
+        </div>
+
+        <div class="currency-grid" id="asiaGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GOLD -->
+    <section id="tab-gold" class="panel">
+      <div class="card">
+        <h2>Giá vàng tham khảo theo thời gian</h2>
+        <p class="card-desc">Dữ liệu minh họa phục vụ học tập (mốc cuối năm 2026). Bạn có thể đổi mốc thời gian, quy đổi đơn vị hoặc tự chỉnh giá.</p>
+
+        <div class="pills" id="goldRanges">
+          <button class="pill active" data-range="7d">7 ngày</button>
+          <button class="pill" data-range="1m">1 tháng</button>
+          <button class="pill" data-range="6m">6 tháng</button>
+          <button class="pill" data-range="1y">1 năm</button>
+          <button class="pill" data-range="ytd">Từ đầu năm 2026</button>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="goldChart" class="gold-chart" viewBox="0 0 640 220" aria-label="Biểu đồ giá vàng"></svg>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="lbl">Giá SJC tham khảo (bán ra)</div>
+            <div class="val" id="goldSjcVal">134,4 tr/lượng</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Quy đổi theo 1 chỉ</div>
+            <div class="val" id="goldChiVal">13,44 tr/chỉ</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Vàng thế giới tham khảo</div>
+            <div class="val" id="goldWorldVal">~3.545 USD/oz</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;" class="grid-2">
+          <div>
+            <label for="goldCustomInput">Tự nhập giá vàng (triệu đồng / lượng)</label>
+            <input type="number" id="goldCustomInput" min="0" step="0.1" value="134.4" />
+          </div>
+          <div>
+            <label for="goldQtyInput">Số lượng muốn quy đổi (chỉ)</label>
+            <input type="number" id="goldQtyInput" min="0" step="0.1" value="1" />
+          </div>
+        </div>
+        <div class="result-box" style="margin-top:12px;">
+          <div class="result-meta" id="goldCalcText">1 chỉ vàng (với giá 134,4 triệu/lượng) = <strong>13.440.000 VNĐ</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCAN -->
+    <section id="tab-scan" class="panel">
+      <div class="card">
+        <h2>Chụp ảnh xác định tiền nước nào, mệnh giá bao nhiêu</h2>
+        <p class="card-desc">Tải ảnh tờ tiền hoặc mở camera để hệ thống gợi ý nhanh màu sắc &amp; tỉ lệ khung hình. Lưu ý: kết quả chỉ mang tính <strong>gợi ý học tập</strong>, không thay thế thiết bị kiểm định tiền thật.</p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <label class="btn btn-primary" style="display:inline-block; margin:0;">
+            Chọn ảnh từ máy
+            <input type="file" id="moneyFileInput" accept="image/*" style="display:none;" />
+          </label>
+          <button type="button" class="btn btn-outline" id="startCamBtn">Bật camera</button>
+          <button type="button" class="btn btn-outline" id="captureBtn" style="display:none;">Chụp &amp; phân tích</button>
+          <button type="button" class="btn btn-outline" id="stopCamBtn" style="display:none;">Tắt camera</button>
+        </div>
+
+        <div class="preview-box" id="previewBox">
+          <span style="color:var(--muted); font-size:14px;">Chưa có ảnh nào. Hãy chọn ảnh hoặc bật camera.</span>
+        </div>
+        <canvas id="scanCanvas" style="display:none;"></canvas>
+
+        <div class="result-box" id="scanResult" style="display:none;">
+          <div class="result-main" style="font-size:20px;" id="scanTitle">Đang phân tích...</div>
+          <div class="result-meta" id="scanDesc"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PLACES -->
+    <section id="tab-places" class="panel">
+      <div class="card">
+        <h2>Địa chỉ &amp; kênh đổi tiền uy tín theo tỉnh</h2>
+        <p class="card-desc">Nhập hoặc chọn tỉnh thành (mặc định hiển thị khu vực <strong>Quảng Trị</strong>) để xem các kênh/điểm đổi ngoại tệ hợp pháp. Khi đi giao dịch thực tế, hãy luôn mang CCCD/hộ chiếu và kiểm tra giấy phép/niêm yết công khai.</p>
+
+        <div class="province-bar">
+          <div>
+            <label for="provinceInput">Nhập tên tỉnh/thành hoặc chọn nhanh</label>
+            <input type="text" id="provinceInput" value="Quảng Trị" list="provinceSuggestions" placeholder="Ví dụ: Quảng Trị, Huế, Đà Nẵng, Hà Nội, TP.HCM..." />
+            <datalist id="provinceSuggestions">
+              <option value="An Giang"></option>
+              <option value="Bắc Ninh"></option>
+              <option value="Cà Mau"></option>
+              <option value="Cao Bằng"></option>
+              <option value="Đắk Lắk"></option>
+              <option value="Điện Biên"></option>
+              <option value="Đồng Nai"></option>
+              <option value="Đồng Tháp"></option>
+              <option value="Gia Lai"></option>
+              <option value="Hà Tĩnh"></option>
+              <option value="Hưng Yên"></option>
+              <option value="Khánh Hòa"></option>
+              <option value="Lai Châu"></option>
+              <option value="Lâm Đồng"></option>
+              <option value="Lạng Sơn"></option>
+              <option value="Lào Cai"></option>
+              <option value="Nghệ An"></option>
+              <option value="Ninh Bình"></option>
+              <option value="Phú Thọ"></option>
+              <option value="Quảng Ngãi"></option>
+              <option value="Quảng Ninh"></option>
+              <option value="Quảng Trị"></option>
+              <option value="Sơn La"></option>
+              <option value="Tây Ninh"></option>
+              <option value="Thái Nguyên"></option>
+              <option value="Thanh Hóa"></option>
+              <option value="TP. Cần Thơ"></option>
+              <option value="TP. Đà Nẵng"></option>
+              <option value="TP. Hà Nội"></option>
+              <option value="TP. Hải Phòng"></option>
+              <option value="TP. Hồ Chí Minh"></option>
+              <option value="TP. Huế"></option>
+              <option value="Tuyên Quang"></option>
+              <option value="Vĩnh Long"></option>
+            </datalist>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="searchProvinceBtn">Tìm theo tỉnh</button>
+            <button type="button" class="btn btn-outline" id="resetQuangTriBtn">Về Quảng Trị</button>
+          </div>
+        </div>
+
+        <div class="pills" id="placeFilters">
+          <button class="pill active" data-area="all">Tất cả loại hình</button>
+          <button class="pill" data-area="Ngân hàng">Ngân hàng</button>
+          <button class="pill" data-area="Cửa khẩu &amp; Sân bay">Cửa khẩu &amp; Sân bay</button>
+          <button class="pill" data-area="Đại lý được cấp phép">Đại lý được cấp phép</button>
+        </div>
+
+                <details style="margin-bottom:14px; border:1px solid var(--border); border-radius:12px; padding:10px 14px; background:#f8fafc;">
+          <summary style="cursor:pointer; font-weight:700; font-size:13.5px; color:var(--primary-dark);">
+            Xem đủ danh sách 34 tỉnh, thành phố Việt Nam (bấm để chọn nhanh)
+          </summary>
+          <div id="vnAll34Grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; margin-top:10px; max-height:240px; overflow-y:auto;"></div>
+        </details>
+
+<div class="note-box" id="provinceSummary">
+          Đang hiển thị gợi ý địa chỉ đổi tiền cho khu vực: <strong>Quảng Trị</strong>.
+        </div>
+
+        <div class="place-list" id="placeList"></div>
+      </div>
+    </section>
+
+    <footer>
+      Sản phẩm học tập dành cho học sinh THPT – Thông tin địa điểm &amp; số liệu tham khảo nhằm mục đích học tập, hãy đối chiếu địa chỉ chính thức trước khi giao dịch.
+    </footer>
+  </div>
+
+  <script>
+    // ====== 1. DỮ LIỆU TIỀN TỆ ======
+    const currencies = [
+      { code: 'VND', name: 'Việt Nam Đồng', country: 'Việt Nam', region: 'Đông Nam Á', rateToVnd: 1 },
+      { code: 'USD', name: 'Đô la Mỹ', country: 'Hoa Kỳ', region: 'Quốc tế', rateToVnd: 25000 },
+      { code: 'EUR', name: 'Euro', country: 'Liên minh Châu Âu', region: 'Quốc tế', rateToVnd: 27000 },
+      { code: 'CNY', name: 'Nhân dân tệ', country: 'Trung Quốc', region: 'Đông Bắc Á', rateToVnd: 3450 },
+      { code: 'JPY', name: 'Yên Nhật', country: 'Nhật Bản', region: 'Đông Bắc Á', rateToVnd: 165 },
+      { code: 'KRW', name: 'Won Hàn Quốc', country: 'Hàn Quốc', region: 'Đông Bắc Á', rateToVnd: 18.5 },
+      { code: 'TWD', name: 'Đô la Đài Loan', country: 'Đài Loan', region: 'Đông Bắc Á', rateToVnd: 780 },
+      { code: 'HKD', name: 'Đô la Hồng Kông', country: 'Hồng Kông', region: 'Đông Bắc Á', rateToVnd: 3200 },
+      { code: 'MNT', name: 'Tugrik', country: 'Mông Cổ', region: 'Đông Bắc Á', rateToVnd: 7.3 },
+      { code: 'THB', name: 'Baht Thái', country: 'Thái Lan', region: 'Đông Nam Á', rateToVnd: 720 },
+      { code: 'SGD', name: 'Đô la Singapore', country: 'Singapore', region: 'Đông Nam Á', rateToVnd: 18800 },
+      { code: 'MYR', name: 'Ringgit', country: 'Malaysia', region: 'Đông Nam Á', rateToVnd: 5600 },
+      { code: 'IDR', name: 'Rupiah', country: 'Indonesia', region: 'Đông Nam Á', rateToVnd: 1.6 },
+      { code: 'PHP', name: 'Peso Philippines', country: 'Philippines', region: 'Đông Nam Á', rateToVnd: 430 },
+      { code: 'LAK', name: 'Kíp Lào', country: 'Lào', region: 'Đông Nam Á', rateToVnd: 1.15 },
+      { code: 'KHR', name: 'Riel', country: 'Campuchia', region: 'Đông Nam Á', rateToVnd: 6.1 },
+      { code: 'BND', name: 'Đô la Brunei', country: 'Brunei', region: 'Đông Nam Á', rateToVnd: 18800 },
+      { code: 'MMK', name: 'Kyat', country: 'Myanmar', region: 'Đông Nam Á', rateToVnd: 11.9 },
+      { code: 'INR', name: 'Rupee Ấn Độ', country: 'Ấn Độ', region: 'Nam Á', rateToVnd: 300 },
+      { code: 'PKR', name: 'Rupee Pakistan', country: 'Pakistan', region: 'Nam Á', rateToVnd: 90 },
+      { code: 'BDT', name: 'Taka', country: 'Bangladesh', region: 'Nam Á', rateToVnd: 210 },
+      { code: 'LKR', name: 'Rupee Sri Lanka', country: 'Sri Lanka', region: 'Nam Á', rateToVnd: 84 },
+      { code: 'NPR', name: 'Rupee Nepal', country: 'Nepal', region: 'Nam Á', rateToVnd: 187 },
+      { code: 'KZT', name: 'Tenge', country: 'Kazakhstan', region: 'Trung Á', rateToVnd: 51 },
+      { code: 'UZS', name: 'Som', country: 'Uzbekistan', region: 'Trung Á', rateToVnd: 2 },
+      { code: 'AED', name: 'Dirham UAE', country: 'UAE', region: 'Tây Á', rateToVnd: 6800 },
+      { code: 'SAR', name: 'Riyal Ả Rập', country: 'Ả Rập Xê Út', region: 'Tây Á', rateToVnd: 6660 },
+      { code: 'QAR', name: 'Riyal Qatar', country: 'Qatar', region: 'Tây Á', rateToVnd: 6860 },
+      { code: 'TRY', name: 'Lira Thổ Nhĩ Kỳ', country: 'Thổ Nhĩ Kỳ', region: 'Tây Á', rateToVnd: 720 },
+      { code: 'ILS', name: 'Shekel', country: 'Israel', region: 'Tây Á', rateToVnd: 6800 }
+    ];
+
+    const fromSelect = document.getElementById('fromCurrency');
+    const toSelect = document.getElementById('toCurrency');
+    const amountInput = document.getElementById('amountInput');
+    const rateInput = document.getElementById('rateInput');
+    const rateLabel = document.getElementById('rateLabel');
+    const errorBox = document.getElementById('errorBox');
+    const resultBox = document.getElementById('resultBox');
+    const resultMain = document.getElementById('resultMain');
+    const resultFormula = document.getElementById('resultFormula');
+
+    function populateSelects() {
+      const optionsHtml = currencies.map(c =>
+        `<option value="${c.code}">${c.code} – ${c.name} (${c.country})</option>`
+      ).join('');
+      fromSelect.innerHTML = optionsHtml;
+      toSelect.innerHTML = optionsHtml;
+      fromSelect.value = 'USD';
+      toSelect.value = 'VND';
+      updateRateLabel();
+    }
+
+    function updateRateLabel() {
+      rateLabel.textContent = `Tỉ giá (1 ${fromSelect.value} = ? ${toSelect.value})`;
+    }
+
+    function formatNum(num, maxDigits = 4) {
+      return Number(num).toLocaleString('vi-VN', { maximumFractionDigits: maxDigits });
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+      resultBox.style.display = 'none';
+    }
+
+    function calculateConversion() {
+      const rawAmount = amountInput.value.trim();
+      const rawRate = rateInput.value.trim();
+
+      if (rawAmount === '') return showError('Anh/chị vui lòng nhập số tiền cần đổi.');
+      if (rawRate === '') return showError('Anh/chị vui lòng nhập tỉ giá.');
+
+      const amount = Number(rawAmount);
+      const rate = Number(rawRate);
+
+      if (isNaN(amount) || amount < 0) return showError('Số tiền không được âm. Vui lòng nhập số từ 0 trở lên.');
+      if (isNaN(rate) || rate <= 0) return showError('Tỉ giá phải lớn hơn 0. Không được nhập 0 hoặc số âm.');
+
+      errorBox.style.display = 'none';
+      resultBox.style.display = 'block';
+
+      const from = fromSelect.value;
+      const to = toSelect.value;
+      const converted = amount * rate;
+
+      resultMain.textContent = `${formatNum(amount, 4)} ${from} = ${formatNum(converted, 2)} ${to}`;
+      resultFormula.textContent = `Công thức: ${formatNum(amount, 4)} × ${formatNum(rate, 6)} = ${formatNum(converted, 2)} ${to} | Tỉ giá đang dùng: 1 ${from} = ${formatNum(rate, 6)} ${to}`;
+    }
+
+    function fillSampleRate() {
+      const fromObj = currencies.find(c => c.code === fromSelect.value);
+      const toObj = currencies.find(c => c.code === toSelect.value);
+      if (fromObj && toObj) {
+        const sample = fromObj.rateToVnd / toObj.rateToVnd;
+        rateInput.value = Number(sample.toPrecision(6));
+        calculateConversion();
+      }
+    }
+
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      const tmp = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = tmp;
+      updateRateLabel();
+
+      const curRate = Number(rateInput.value);
+      if (!isNaN(curRate) && curRate > 0) {
+        rateInput.value = Number((1 / curRate).toPrecision(6));
+      }
+      calculateConversion();
+    });
+
+    document.getElementById('convertBtn').addEventListener('click', calculateConversion);
+    document.getElementById('sampleRateBtn').addEventListener('click', fillSampleRate);
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      amountInput.value = '';
+      rateInput.value = '';
+      errorBox.style.display = 'none';
+      resultBox.style.display = 'none';
+    });
+    fromSelect.addEventListener('change', () => { updateRateLabel(); fillSampleRate(); });
+    toSelect.addEventListener('change', () => { updateRateLabel(); fillSampleRate(); });
+    amountInput.addEventListener('input', calculateConversion);
+    rateInput.addEventListener('input', calculateConversion);
+
+    // Asia grid
+    const asiaGrid = document.getElementById('asiaGrid');
+    const asiaSearch = document.getElementById('asiaSearch');
+    let activeRegion = 'all';
+
+    function renderAsiaGrid() {
+      const q = asiaSearch.value.trim().toLowerCase();
+      const filtered = currencies.filter(c => {
+        if (c.region === 'Quốc tế') return false;
+        const matchRegion = activeRegion === 'all' || c.region === activeRegion;
+        const matchText = !q ||
+          c.code.toLowerCase().includes(q) ||
+          c.name.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q);
+        return matchRegion && matchText;
+      });
+      asiaGrid.innerHTML = filtered.map(c => `
+        <div class="currency-item">
+          <div>
+            <strong>${c.code} – ${c.country}</strong>
+            <span>${c.name} (${c.region})</span>
+          </div>
+          <button type="button" onclick="pickAsFrom('${c.code}')">Chọn</button>
+        </div>
+      `).join('') || '<p style="color:var(--muted); font-size:14px;">Không tìm thấy đồng tiền phù hợp.</p>';
+    }
+
+    window.pickAsFrom = function(code) {
+      fromSelect.value = code;
+      updateRateLabel();
+      fillSampleRate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.querySelectorAll('#asiaFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#asiaFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRegion = btn.dataset.region;
+        renderAsiaGrid();
+      });
+    });
+    asiaSearch.addEventListener('input', renderAsiaGrid);
+
+    // ====== 2. TAB NAVIGATION ======
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ====== 3. GIÁ VÀNG THEO THỜI GIAN ======
+    const goldDatasets = {
+      '7d':  { labels: ['T4','T5','T6','T7','CN','T2','T3'], values: [131.2,131.8,132.5,132.9,133.1,133.8,134.4], world: '~3.545 USD/oz' },
+      '1m':  { labels: ['Tuần 1','Tuần 2','Tuần 3','Tuần 4','Hiện tại'], values: [128.4,129.6,131.0,132.8,134.4], world: '~3.545 USD/oz' },
+      '6m':  { labels: ['T7','T8','T9','T10','T11','T12'], values: [115.2,118.9,122.4,126.1,130.5,134.4], world: '~3.545 USD/oz' },
+      '1y':  { labels: ['Q1','Q2','Q3','Q4','Cuối năm'], values: [98.5,108.0,119.3,128.2,134.4], world: '~3.545 USD/oz' },
+      'ytd': { labels: ['T1','T3','T5','T7','T9','T11','T12'], values: [96.8,104.2,112.5,118.0,124.7,130.1,134.4], world: '~3.545 USD/oz' }
+    };
+
+    function drawGoldChart(range) {
+      const ds = goldDatasets[range];
+      const svg = document.getElementById('goldChart');
+      const w = 640, h = 220, pad = 36;
+      const min = Math.min(...ds.values) - 3;
+      const max = Math.max(...ds.values) + 3;
+      const stepX = (w - pad * 2) / (ds.values.length - 1);
+
+      const points = ds.values.map((v, i) => {
+        const x = pad + i * stepX;
+        const y = h - pad - ((v - min) / (max - min)) * (h - pad * 2);
+        return { x, y, v, label: ds.labels[i] };
+      });
+
+      const polyline = points.map(p => `${p.x},${p.y}`).join(' ');
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#cbd5e1" stroke-width="1.5"/>
+        <polyline fill="none" stroke="#16a34a" stroke-width="3" points="${polyline}"/>
+        ${points.map(p => `
+          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#15803d"/>
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${p.v}</text>
+          <text x="${p.x}" y="${h - 14}" text-anchor="middle" font-size="11" fill="#475569">${p.label}</text>
+        `).join('')}
+      `;
+      document.getElementById('goldWorldVal').textContent = ds.world;
+    }
+
+    document.querySelectorAll('#goldRanges .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#goldRanges .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        drawGoldChart(btn.dataset.range);
+      });
+    });
+
+    function updateGoldCalc() {
+      const pricePerLuong = Number(document.getElementById('goldCustomInput').value) || 0;
+      const qtyChi = Number(document.getElementById('goldQtyInput').value) || 0;
+      const totalVnd = (pricePerLuong * 1_000_000 / 10) * qtyChi;
+      document.getElementById('goldSjcVal').textContent = `${formatNum(pricePerLuong, 2)} tr/lượng`;
+      document.getElementById('goldChiVal').textContent = `${formatNum(pricePerLuong / 10, 2)} tr/chỉ`;
+      document.getElementById('goldCalcText').innerHTML =
+        `${formatNum(qtyChi, 2)} chỉ vàng (với giá ${formatNum(pricePerLuong, 2)} triệu/lượng) = <strong>${formatNum(totalVnd, 0)} VNĐ</strong>`;
+    }
+    document.getElementById('goldCustomInput').addEventListener('input', updateGoldCalc);
+    document.getElementById('goldQtyInput').addEventListener('input', updateGoldCalc);
+
+    // ====== 4. CHỤP ẢNH NHẬN DIỆN TIỀN ======
+    const previewBox = document.getElementById('previewBox');
+    const scanCanvas = document.getElementById('scanCanvas');
+    const scanResult = document.getElementById('scanResult');
+    const scanTitle = document.getElementById('scanTitle');
+    const scanDesc = document.getElementById('scanDesc');
+    let camStream = null;
+
+    function analyzeImageColor(sourceEl) {
+      const ctx = scanCanvas.getContext('2d');
+      scanCanvas.width = 160;
+      scanCanvas.height = 100;
+      ctx.drawImage(sourceEl, 0, 0, 160, 100);
+      const data = ctx.getImageData(0, 0, 160, 100).data;
+      let r = 0, g = 0, b = 0, count = 0;
+      for (let i = 0; i < data.length; i += 16) {
+        r += data[i]; g += data[i+1]; b += data[i+2]; count++;
+      }
+      r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
+
+      let guess = 'Chưa xác định rõ mệnh giá cụ thể';
+      let detail = `Tông màu trung bình: RGB(${r}, ${g}, ${b}). `;
+      if (g > r && g > b) {
+        guess = 'Gợi ý: Có thể là tờ USD, 50.000–100.000 VND cũ hoặc EUR (tông xanh lá)';
+      } else if (b > r && b > g) {
+        guess = 'Gợi ý: Có thể là 20.000 VND, 500.000 VND hoặc 1.000 JPY (tông xanh dương)';
+      } else if (r > g && r > b) {
+        guess = 'Gợi ý: Có thể là 50.000 VND, 100 CNY hoặc 200.000 VND (tông đỏ / cam hồng)';
+      }
+      scanResult.style.display = 'block';
+      scanTitle.textContent = guess;
+      scanDesc.textContent = detail + 'Hãy tự đối chiếu lại quốc huy, ký hiệu chữ và số mệnh giá in trên tờ tiền (chế độ học tập).';
+    }
+
+    document.getElementById('moneyFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        previewBox.innerHTML = '';
+        previewBox.appendChild(img);
+        analyzeImageColor(img);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    const startCamBtn = document.getElementById('startCamBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const stopCamBtn = document.getElementById('stopCamBtn');
+
+    startCamBtn.addEventListener('click', async () => {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const video = document.createElement('video');
+        video.srcObject = camStream;
+        video.autoplay = true;
+        video.playsInline = true;
+        previewBox.innerHTML = '';
+        previewBox.appendChild(video);
+        captureBtn.style.display = 'inline-block';
+        stopCamBtn.style.display = 'inline-block';
+        captureBtn.onclick = () => analyzeImageColor(video);
+      } catch (err) {
+        scanResult.style.display = 'block';
+        scanTitle.textContent = 'Không mở được camera';
+        scanDesc.textContent = 'Bạn có thể cấp quyền camera hoặc dùng nút "Chọn ảnh từ máy" để thử nghiệm.';
+      }
+    });
+
+    stopCamBtn.addEventListener('click', () => {
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      captureBtn.style.display = 'none';
+      stopCamBtn.style.display = 'none';
+      previewBox.innerHTML = '<span style="color:var(--muted); font-size:14px;">Đã tắt camera.</span>';
+    });
+
+    // ====== 5. ĐỊA CHỈ ĐỔI TIỀN UY TÍN THEO TỈNH & KHẮP THẾ GIỚI (MẶC ĐỊNH QUẢNG TRỊ) ======
+    const placesByProvince = [
+      {
+        province: 'Quảng Trị',
+        category: 'Ngân hàng',
+        name: 'Vietcombank Quảng Trị',
+        addr: '34 Hùng Vương, Đông Hà, Quảng Trị | ĐT: 0233 3555 727',
+        desc: 'Giờ mở cửa tham khảo: T2–T6 (7:30–11:30, 13:30–16:30). Mang theo CCCD/hộ chiếu khi giao dịch ngoại tệ.'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Ngân hàng',
+        name: 'CN Quảng Trị – BIDV',
+        addr: 'Số 24 Hùng Vương, TP. Đông Hà, tỉnh Quảng Trị | ĐT: 0233 3853 741',
+        desc: 'Giờ mở cửa tham khảo: T2–T6 (8:00–11:30, 13:00–16:30). Hỗ trợ giao dịch ngoại tệ hợp pháp.'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Ngân hàng',
+        name: 'BIDV – PGD Thị xã Quảng Trị',
+        addr: '232 Trần Hưng Đạo, Quảng Trị | ĐT: 0233 3678 666',
+        desc: 'Giờ mở cửa tham khảo: T2–T6 (8:00–11:30, 13:00–16:30).'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Ngân hàng',
+        name: 'Agribank – CN Triệu Hải',
+        addr: '21 Nguyễn Tri Phương, Quảng Trị | ĐT: 0233 3861 201',
+        desc: 'Chi nhánh ngân hàng tại Quảng Trị; kiểm tra trực tiếp quầy giao dịch ngoại tệ trước khi đến.'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Ngân hàng',
+        name: 'Agribank – CN Triệu Phong',
+        addr: '135 Lê Duẩn, Triệu Phong, Quảng Trị | ĐT: 1900 558818',
+        desc: 'Giờ mở cửa tham khảo: T2–T6 (7:30–11:30, 13:30–17:30).'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Cửa khẩu & Sân bay',
+        name: 'Cửa khẩu quốc tế Lao Bảo',
+        addr: 'JHFR+77R, Lao Bảo, Quảng Trị (Mở cửa tham khảo: 7:00–22:00)',
+        desc: 'Khu vực cửa khẩu quốc tế tại Quảng Trị; chỉ giao dịch đổi tiền tại quầy/điểm được cấp phép.'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Cửa khẩu & Sân bay',
+        name: 'Cửa khẩu La Lay',
+        addr: '8X79+X93, QL15D, La Lay, Quảng Trị (Mở cửa tham khảo: 7:00–19:00)',
+        desc: 'Khu vực cửa khẩu tại Quảng Trị; ưu tiên điểm giao dịch hợp pháp, rõ ràng tỉ giá.'
+      },
+      {
+        province: 'Quảng Trị',
+        category: 'Đại lý được cấp phép',
+        name: 'Đại lý thu đổi ngoại tệ được cấp phép tại Quảng Trị',
+        addr: 'Các cơ sở có biển hiệu & giấy chứng nhận đại lý thu đổi ngoại tệ niêm yết công khai tại Quảng Trị',
+        desc: 'Luôn kiểm tra giấy phép hợp lệ và tránh đổi tiền tự phát qua mạng xã hội.'
+      }
+    ];
+
+    const globalPlaces = [
+      {
+        keys: ['nhật bản', 'nhat ban', 'japan', 'tokyo', 'osaka'],
+        label: 'Nhật Bản',
+        category: 'Ngân hàng',
+        name: 'Ngân hàng & quầy đổi ngoại tệ được cấp phép tại Nhật Bản (MUFG / SMBC / Mizuho)',
+        addr: 'Các chi nhánh ngân hàng lớn tại Tokyo, Osaka, Kyoto & các trung tâm đô thị',
+        desc: 'Luôn mang hộ chiếu bản gốc khi đổi ngoại tệ tại Nhật; kiểm tra phí hoặc tỉ giá trước khi đổi.'
+      },
+      {
+        keys: ['hàn quốc', 'han quoc', 'korea', 'seoul', 'busan'],
+        label: 'Hàn Quốc',
+        category: 'Ngân hàng',
+        name: 'Ngân hàng thương mại & điểm đổi ngoại tệ hợp pháp tại Hàn Quốc (KB Kookmin / Shinhan / Woori)',
+        addr: 'Khu vực Myeongdong, Gangnam (Seoul), Busan và các ngân hàng có bảng hiệu Authorized Exchange',
+        desc: 'Mang theo hộ chiếu khi giao dịch tại ngân hàng; tránh đổi tiền chui trên đường phố.'
+      },
+      {
+        keys: ['singapore', 'sin'],
+        label: 'Singapore',
+        category: 'Đại lý được cấp phép',
+        name: 'Licensed Money Changer (MAS) tại Singapore',
+        addr: 'Khu vực Orchard, Chinatown / People’s Park Complex, Bugis (Singapore)',
+        desc: 'Kiểm tra giấy phép của Cơ quan Tiền tệ Singapore (MAS) và so sánh tỉ giá niêm yết giữa 2–3 quầy.'
+      },
+      {
+        keys: ['thái lan', 'thai lan', 'thailand', 'bangkok'],
+        label: 'Thái Lan',
+        category: 'Đại lý được cấp phép',
+        name: 'Quầy đổi ngoại tệ được cấp phép tại Thái Lan (SuperRich / Ngân hàng Thái)',
+        addr: 'Các chi nhánh ngân hàng Thái Lan & quầy đổi tiền có giấy phép tại Bangkok, Chiang Mai, Phuket',
+        desc: 'Mang hộ chiếu khi đổi tiền; giữ hóa đơn giao dịch cho đến khi hoàn tất chuyến đi.'
+      },
+      {
+        keys: ['hoa kỳ', 'hoa ky', 'mỹ', 'my', 'usa', 'us', 'america'],
+        label: 'Hoa Kỳ',
+        category: 'Ngân hàng',
+        name: 'Ngân hàng thương mại lớn tại Hoa Kỳ (Chase / Bank of America / Wells Fargo)',
+        addr: 'Các chi nhánh ngân hàng có dịch vụ Foreign Exchange tại các thành phố lớn ở Mỹ',
+        desc: 'Thường áp dụng phí dịch vụ hoặc mức tỉ giá riêng cho khách hàng; nên hỏi rõ tổng nhận trước khi đổi.'
+      },
+      {
+        keys: ['trung quốc', 'trung quoc', 'china', 'bắc kinh', 'thượng hải'],
+        label: 'Trung Quốc',
+        category: 'Ngân hàng',
+        name: 'Ngân hàng được phép kinh doanh ngoại tệ tại Trung Quốc (Bank of China / ICBC)',
+        addr: 'Các chi nhánh ngân hàng lớn tại Bắc Kinh, Thượng Hải, Quảng Châu, Nam Ninh',
+        desc: 'Bắt buộc mang hộ chiếu hợp lệ khi giao dịch ngoại tệ.'
+      }
+    ];
+
+    let currentProvince = 'Quảng Trị';
+    let currentArea = 'all';
+
+    function buildPlacesForProvince(provText) {
+      const clean = (provText || '').trim();
+      const targetProv = clean || 'Quảng Trị';
+      const lower = targetProv.toLowerCase();
+
+      if (lower.includes('quảng trị') || lower.includes('quang tri')) {
+        return placesByProvince;
+      }
+
+      const matchedGlobal = globalPlaces.find(g => g.keys.some(k => lower.includes(k)));
+      if (matchedGlobal) {
+        return [
+          {
+            province: targetProv,
+            category: matchedGlobal.category,
+            name: matchedGlobal.name,
+            addr: matchedGlobal.addr,
+            desc: matchedGlobal.desc
+          },
+          {
+            province: targetProv,
+            category: 'Cửa khẩu & Sân bay',
+            name: `Quầy đổi ngoại tệ tại sân bay hoặc cửa khẩu quốc tế (${matchedGlobal.label})`,
+            addr: `Khu vực ga đến quốc tế tại ${targetProv}`,
+            desc: 'Tiện đổi một khoản nhỏ ngay khi nhập cảnh; tỉ giá sân bay thường kém ưu đãi hơn trong nội thành.'
+          },
+          {
+            province: targetProv,
+            category: 'Đại lý được cấp phép',
+            name: `Điểm giao dịch ngoại tệ có giấy phép tại ${targetProv}`,
+            addr: `Chỉ giao dịch tại nơi có giấy phép/biển hiệu hợp pháp và niêm yết tỉ giá rõ ràng tại ${targetProv}`,
+            desc: 'Luôn kiểm tra kỹ số tiền nhận lại trước khi rời quầy.'
+          }
+        ];
+      }
+
+      const matchedVn34 = vnProvinces34.find(v =>
+        v.name.toLowerCase() === lower ||
+        v.name.toLowerCase().replace(/^tp\.\s*/i, '') === lower.replace(/^tp\.\s*/i, '')
+      );
+
+      if (matchedVn34 && matchedVn34.addrDetail) {
+        const isUpdating = matchedVn34.addrDetail === 'Đang cập nhật';
+        return [
+          {
+            province: matchedVn34.name,
+            category: 'Ngân hàng',
+            name: isUpdating ? `Chi nhánh Ngân hàng thương mại tại ${matchedVn34.name}` : matchedVn34.bankName,
+            addr: matchedVn34.addrDetail,
+            desc: isUpdating
+              ? `Thông tin số nhà cụ thể cho ${matchedVn34.name} (${matchedVn34.note}) đang cập nhật. Hướng dẫn tìm địa chỉ: (1) Truy cập mục Mạng lưới/Chi nhánh trên website ngân hàng thương mại lớn (Vietcombank, BIDV, Agribank, VietinBank...); (2) Lọc đúng tên ${matchedVn34.name} trên bản đồ hoặc tổng đài ngân hàng; (3) Luôn mang CCCD/hộ chiếu và đối chiếu tỉ giá niêm yết.`
+              : `Địa chỉ chi nhánh ngân hàng tại ${matchedVn34.name} (${matchedVn34.note}). Mang theo CCCD/hộ chiếu khi giao dịch ngoại tệ.`
+          },
+          {
+            province: matchedVn34.name,
+            category: 'Cửa khẩu & Sân bay',
+            name: `Quầy/điểm giao dịch tại sân bay hoặc cửa khẩu (nếu có tại ${matchedVn34.name})`,
+            addr: `Khu vực cảng hàng không hoặc cửa khẩu thuộc ${matchedVn34.name}`,
+            desc: 'Thuận tiện khi di chuyển, nên đối chiếu tỉ giá trước khi giao dịch.'
+          },
+          {
+            province: matchedVn34.name,
+            category: 'Đại lý được cấp phép',
+            name: `Đại lý thu đổi ngoại tệ có giấy phép tại ${matchedVn34.name}`,
+            addr: `Địa điểm có treo biển hiệu và giấy chứng nhận đại lý thu đổi ngoại tệ công khai tại ${matchedVn34.name}`,
+            desc: 'Không giao dịch qua tài khoản/cá nhân trao tay không rõ nguồn gốc trên mạng xã hội.'
+          }
+        ];
+      }
+
+      return [
+        {
+          province: targetProv,
+          category: 'Ngân hàng',
+          name: `Chi nhánh Ngân hàng thương mại tại ${targetProv}`,
+          addr: `Đang cập nhật`,
+          desc: `Địa chỉ chi tiết cho ${targetProv} đang được cập nhật. Hướng dẫn tìm địa chỉ: (1) Vào mục "Tra cứu mạng lưới / ATM & Chi nhánh" trên website chính thức của các ngân hàng (Vietcombank, BIDV, VietinBank, Agribank...); (2) Tìm theo tên tỉnh/thành trên bản đồ số chính thức và kiểm tra biển hiệu/giấy phép giao dịch ngoại tệ; (3) Mang theo CCCD hoặc hộ chiếu khi giao dịch.`
+        },
+        {
+          province: targetProv,
+          category: 'Cửa khẩu & Sân bay',
+          name: `Quầy/điểm giao dịch tại sân bay hoặc cửa khẩu (nếu có tại ${targetProv})`,
+          addr: `Khu vực cảng hàng không hoặc cửa khẩu thuộc ${targetProv}`,
+          desc: 'Thuận tiện khi di chuyển, nên đối chiếu tỉ giá trước khi giao dịch.'
+        },
+        {
+          province: targetProv,
+          category: 'Đại lý được cấp phép',
+          name: `Đại lý thu đổi ngoại tệ có giấy phép tại ${targetProv}`,
+          addr: `Địa điểm có treo biển hiệu và giấy chứng nhận đại lý thu đổi ngoại tệ công khai tại ${targetProv}`,
+          desc: 'Không giao dịch qua tài khoản/cá nhân trao tay không rõ nguồn gốc trên mạng xã hội.'
+        }
+      ];
+    }
+
+    function renderPlaces() {
+      const list = document.getElementById('placeList');
+      const summary = document.getElementById('provinceSummary');
+      const items = buildPlacesForProvince(currentProvince);
+      const filtered = items.filter(p => currentArea === 'all' || p.category === currentArea);
+
+      summary.innerHTML = `Đang hiển thị gợi ý địa chỉ đổi tiền cho tỉnh/thành: <strong>${currentProvince || 'Quảng Trị'}</strong> (${filtered.length} mục).`;
+
+      list.innerHTML = filtered.map(p => `
+        <div class="place-card">
+          <span class="tag">${p.category}</span>
+          <span class="loc-tag">${p.province}</span>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="addr">Địa chỉ tham khảo: ${p.addr}</div>
+        </div>
+      `).join('') || '<p style="color:var(--muted); font-size:14px;">Không có mục nào khớp với bộ lọc loại hình hiện tại.</p>';
+    }
+
+    document.getElementById('searchProvinceBtn').addEventListener('click', () => {
+      currentProvince = document.getElementById('provinceInput').value.trim() || 'Quảng Trị';
+      renderPlaces();
+    });
+
+    document.getElementById('provinceInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        currentProvince = document.getElementById('provinceInput').value.trim() || 'Quảng Trị';
+        renderPlaces();
+      }
+    });
+
+    document.getElementById('resetQuangTriBtn').addEventListener('click', () => {
+      currentProvince = 'Quảng Trị';
+      document.getElementById('provinceInput').value = 'Quảng Trị';
+      renderPlaces();
+    });
+
+    document.querySelectorAll('#placeFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#placeFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentArea = btn.dataset.area;
+        renderPlaces();
+      });
+    });
+
+    // ====== 34 TỈNH, THÀNH PHỐ VIỆT NAM ======
+    const vnProvinces34 = [{"name": "An Giang", "note": "An Giang + Kiên Giang", "bankName": "Vietcombank An Giang", "addrDetail": "26 Hai Bà Trưng, Mỹ Long, Long Xuyên, An Giang"}, {"name": "Bắc Ninh", "note": "Bắc Ninh + Bắc Giang", "bankName": "Vietcombank Bắc Ninh", "addrDetail": "Ngã 6, Đại Phúc, TP. Bắc Ninh, Bắc Ninh"}, {"name": "Cà Mau", "note": "Bạc Liêu + Cà Mau", "bankName": "Vietcombank Cà Mau", "addrDetail": "Số 07 đường An Dương Vương, Phường 7, TP. Cà Mau, Cà Mau"}, {"name": "Cao Bằng", "note": "Giữ nguyên", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Đắk Lắk", "note": "Đắk Lắk + Phú Yên", "bankName": "Vietcombank Đắk Lắk", "addrDetail": "06 Trần Hưng Đạo, Thắng Lợi, Buôn Ma Thuột, Đắk Lắk"}, {"name": "Điện Biên", "note": "Giữ nguyên", "bankName": "BIDV – CN Điện Biên", "addrDetail": "Số 888 đường Võ Nguyên Giáp, Mường Thanh, Điện Biên Phủ, Điện Biên"}, {"name": "Đồng Nai", "note": "Đồng Nai + Bình Phước", "bankName": "Vietcombank Đồng Nai", "addrDetail": "77C đường Hưng Đạo Vương, Biên Hòa, Đồng Nai"}, {"name": "Đồng Tháp", "note": "Tiền Giang + Đồng Tháp", "bankName": "BIDV – CN Tiền Giang (khu vực Mỹ Tho)", "addrDetail": "Số 208A đường Nam Kỳ Khởi Nghĩa, Phường Mỹ Tho, Đồng Tháp"}, {"name": "Gia Lai", "note": "Gia Lai + Bình Định", "bankName": "Vietcombank Gia Lai", "addrDetail": "Số 33 đường Quang Trung, Hội Thương, Pleiku, Gia Lai"}, {"name": "Hà Tĩnh", "note": "Giữ nguyên", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Hưng Yên", "note": "Hưng Yên + Thái Bình", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Khánh Hòa", "note": "Ninh Thuận + Khánh Hòa", "bankName": "BIDV – CN Khánh Hòa", "addrDetail": "1292 đường 2/4, Vạn Thạnh, Nha Trang, Khánh Hòa | ĐT: 0258 3823 495"}, {"name": "Lai Châu", "note": "Giữ nguyên", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Lâm Đồng", "note": "Lâm Đồng + Đắk Nông + Bình Thuận", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Lạng Sơn", "note": "Giữ nguyên", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Lào Cai", "note": "Lào Cai + Yên Bái", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Nghệ An", "note": "Giữ nguyên", "bankName": "BIDV Chi nhánh Nghệ An – PGD Quang Trung", "addrDetail": "Tầng 1, Tòa nhà Dầu khí Nghệ An, số 7 Đường Quang Trung, Phường Thành Vinh, Nghệ An"}, {"name": "Ninh Bình", "note": "Hà Nam + Ninh Bình + Nam Định", "bankName": "BIDV – CN Ninh Bình", "addrDetail": "Đường Lê Hồng Phong, Phường Hoa Lư, Ninh Bình"}, {"name": "Phú Thọ", "note": "Vĩnh Phúc + Phú Thọ + Hòa Bình", "bankName": "Vietcombank Chi nhánh Phú Thọ", "addrDetail": "1606A Đại Lộ Hùng Vương, Phường Việt Trì, Tỉnh Phú Thọ | ĐT: 0210 376 6666"}, {"name": "Quảng Ngãi", "note": "Kon Tum + Quảng Ngãi", "bankName": "Vietcombank (PGD Bình Sơn)", "addrDetail": "463 Phạm Văn Đồng, Bình Sơn, Quảng Ngãi"}, {"name": "Quảng Ninh", "note": "Giữ nguyên", "bankName": "BIDV – CN Quảng Ninh", "addrDetail": "Số 737 đường Lê Thánh Tông, Phường Hồng Gai, Quảng Ninh"}, {"name": "Quảng Trị", "note": "Quảng Bình + Quảng Trị", "bankName": "Vietcombank Quảng Trị", "addrDetail": "34 Hùng Vương, Đông Hà, Quảng Trị | ĐT: 0233 3555 727"}, {"name": "Sơn La", "note": "Giữ nguyên", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Tây Ninh", "note": "Tây Ninh + Long An", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Thái Nguyên", "note": "Bắc Kạn + Thái Nguyên", "bankName": "Vietcombank Thái Nguyên", "addrDetail": "Số 66 đường Hoàng Văn Thụ, Phường Phan Đình Phùng, Thái Nguyên"}, {"name": "Thanh Hóa", "note": "Giữ nguyên", "bankName": "BIDV – CN Thanh Hóa", "addrDetail": "Số 26 Đại lộ Lê Lợi, Phường Hạc Thành, Thanh Hóa"}, {"name": "TP. Cần Thơ", "note": "Cần Thơ + Sóc Trăng + Hậu Giang", "bankName": "Vietcombank Cần Thơ", "addrDetail": "Số 7 Hòa Bình, Tân An, Ninh Kiều, TP. Cần Thơ"}, {"name": "TP. Đà Nẵng", "note": "Quảng Nam + TP. Đà Nẵng", "bankName": "Vietcombank Chi nhánh Đà Nẵng", "addrDetail": "140-142 Đường Lê Lợi, Phường Hải Châu, TP. Đà Nẵng | ĐT: 0511 817 441"}, {"name": "TP. Hà Nội", "note": "Giữ nguyên", "bankName": "Vietcombank Sở Giao Dịch", "addrDetail": "Số 11 Láng Hạ, Ba Đình, TP. Hà Nội"}, {"name": "TP. Hải Phòng", "note": "Hải Dương + TP. Hải Phòng", "bankName": "BIDV Chi nhánh Hải Phòng", "addrDetail": "Tòa nhà Thành Đạt 1, số 3 đường Lê Thánh Tông, phường Ngô Quyền, TP. Hải Phòng | ĐT: 0225 3841475"}, {"name": "TP. Hồ Chí Minh", "note": "Bà Rịa - Vũng Tàu + Bình Dương + TP. Hồ Chí Minh", "bankName": "Vietcombank Sài Gòn", "addrDetail": "69 Bùi Thị Xuân, Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh"}, {"name": "TP. Huế", "note": "Giữ nguyên", "bankName": "Vietcombank Chi nhánh Huế – PGD Phong Điền", "addrDetail": "Đường Phò Trạch, phường Phong Điền, TP. Huế"}, {"name": "Tuyên Quang", "note": "Tuyên Quang + Hà Giang", "bankName": "", "addrDetail": "Đang cập nhật"}, {"name": "Vĩnh Long", "note": "Bến Tre + Vĩnh Long + Trà Vinh", "bankName": "BIDV – CN Vĩnh Long", "addrDetail": "Số 15A đường Lê Lợi, Phường Long Châu, Vĩnh Long"}];
+
+    function renderVn34Grid() {
+      const grid = document.getElementById('vnAll34Grid');
+      if (!grid) return;
+      grid.innerHTML = vnProvinces34.map(item => `
+        <button type="button" onclick="selectVnProvince('${item.name.replace(/'/g, "\'")}')" style="text-align:left; border:1px solid var(--border); background:#fff; border-radius:10px; padding:8px 10px; cursor:pointer; font:inherit;">
+          <strong style="display:block; font-size:13px; color:var(--text);">${item.name}</strong>
+          <span style="display:block; font-size:11.5px; color:var(--muted);">${item.note} • ${item.addrDetail === 'Đang cập nhật' ? '<strong style="color:var(--warn);">Đang cập nhật</strong>' : item.addrDetail}</span>
+        </button>
+      `).join('');
+    }
+
+    window.selectVnProvince = function(name) {
+      currentProvince = name;
+      document.getElementById('provinceInput').value = name;
+      renderPlaces();
+    };
+
+    renderVn34Grid();
+    // ====== KHỞI TẠO ======
+    populateSelects();
+    calculateConversion();
+    renderAsiaGrid();
+    drawGoldChart('7d');
+    updateGoldCalc();
+    renderPlaces();
+  </script>
+</body>
+</html>
